@@ -84,9 +84,9 @@ def filter_out(pattern_files, input_file):
     """"Removes lines in input_file that match any line in pattern_files."""
 
     # Prepares patterns.
-    patterns = []
+    patterns = set()
     for f in pattern_files:
-        patterns.extend([x for x in open(f).readlines() if not x.startswith(";;*")])
+        patterns.update([x for x in open(f).readlines() if not x.startswith(";;*")])
 
     # Copy lines that are not in the pattern.
     tmp_output = tempfile.NamedTemporaryFile(mode='w+')
